@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Workers Demo</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      button {
+        padding: 0.5rem 1rem;
+        margin-right: 0.5rem;
+        cursor: pointer;
+      }
+      .box {
+        margin-top: 1rem;
+        padding: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Web Workers Demo</h1>
+    <p>
+      Start the heavy calculation, then click the counter button to see that the
+      UI stays responsive.
+    </p>
+
+    <div>
+      <button id="start-btn" type="button">Start Heavy Calculation</button>
+      <button id="click-btn" type="button">Increment UI Counter</button>
+    </div>
+
+    <div class="box">
+      <p><strong>Status:</strong> <span id="status">Idle</span></p>
+      <p><strong>Result:</strong> <span id="result">-</span></p>
+      <p><strong>Execution Time:</strong> <span id="duration">-</span></p>
+      <p><strong>UI Clicks:</strong> <span id="counter">0</span></p>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

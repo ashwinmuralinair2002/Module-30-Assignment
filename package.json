@@ -6,6 +6,8 @@
     "assign1": "tsx 01-reflection-proxy.ts",
     "assign2": "tsx 02-memoization.ts",
     "assign3": "tsx 03-immutability.ts",
+    "assign4:dev": "vite 04-web-workers",
+    "assign4:build": "vite build 04-web-workers",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -14,6 +16,7 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vite": "^8.4.6"
   }
 }
