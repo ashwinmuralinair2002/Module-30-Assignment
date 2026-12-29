@@ -8,6 +8,9 @@
     "assign3": "tsx 03-immutability.ts",
     "assign4:dev": "vite 04-web-workers",
     "assign4:build": "vite build 04-web-workers",
+    "assign5:dev": "vite 05-service-workers",
+    "assign5:build": "vite build 05-service-workers",
+    "assign5:preview": "vite preview 05-service-workers",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
