@@ -1,0 +1,19 @@
+{
+  "name": "week30-advanced-web-concepts",
+  "version": "1.0.0",
+  "description": "Week 30 Advanced Web Concepts practical assignments",
+  "scripts": {
+    "assign1": "tsx 01-reflection-proxy.ts",
+    "assign2": "tsx 02-memoization.ts",
+    "assign3": "tsx 03-immutability.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "immer": "^10.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
