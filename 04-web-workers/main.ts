@@ -1,4 +1,4 @@
-// Main thread: handles UI updates and delegates heavy work to the Web Worker.
+// Main thread: UI updates and Web Worker messaging
 
 interface WorkerResult {
   result: bigint;
@@ -12,7 +12,6 @@ const resultEl = document.getElementById("result") as HTMLSpanElement;
 const durationEl = document.getElementById("duration") as HTMLSpanElement;
 const counterEl = document.getElementById("counter") as HTMLSpanElement;
 
-// Create a Web Worker using the Worker constructor
 const worker = new Worker(new URL("./worker.ts", import.meta.url), {
   type: "module",
 });
@@ -20,7 +19,6 @@ const worker = new Worker(new URL("./worker.ts", import.meta.url), {
 let clickCount = 0;
 const CALCULATION_LIMIT = 700_000_000;
 
-// Receive the exact BigInt result and execution duration from the worker
 worker.onmessage = (event: MessageEvent<WorkerResult>) => {
   const { result, durationMs } = event.data;
   statusEl.textContent = "Completed";
@@ -29,18 +27,15 @@ worker.onmessage = (event: MessageEvent<WorkerResult>) => {
   startBtn.disabled = false;
 };
 
-// Start the heavy calculation in the background worker
 startBtn.addEventListener("click", () => {
   statusEl.textContent = "Calculating in Web Worker...";
   resultEl.textContent = "Waiting...";
   durationEl.textContent = "Measuring...";
   startBtn.disabled = true;
 
-  // Send the calculation limit to the worker
   worker.postMessage(CALCULATION_LIMIT);
 });
 
-// Increment the UI counter to show the main thread stays responsive
 clickBtn.addEventListener("click", () => {
   clickCount += 1;
   counterEl.textContent = String(clickCount);

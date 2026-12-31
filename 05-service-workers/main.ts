@@ -1,11 +1,10 @@
-// Main thread: registers the Service Worker and tracks online/offline status.
+// Main thread: Service Worker registration and connection status
 
 const connectionStatusEl = document.getElementById(
   "connection-status"
 ) as HTMLSpanElement;
 const swStatusEl = document.getElementById("sw-status") as HTMLSpanElement;
 
-// Update the connection status message
 function updateConnectionStatus() {
   if (navigator.onLine) {
     connectionStatusEl.textContent = "Online";
@@ -18,12 +17,10 @@ updateConnectionStatus();
 window.addEventListener("online", updateConnectionStatus);
 window.addEventListener("offline", updateConnectionStatus);
 
-// Register the Service Worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
-      // In Vite dev mode, register the TypeScript file as a module;
-      // in production build, register the compiled /service-worker.js.
+      // Register .ts in Vite dev mode and compiled .js in production
       const swUrl = import.meta.env.DEV
         ? "/service-worker.ts"
         : "/service-worker.js";
@@ -34,7 +31,6 @@ if ("serviceWorker" in navigator) {
       const registration = await navigator.serviceWorker.register(swUrl, swOptions);
       swStatusEl.textContent = "Registered (waiting for activation...)";
 
-      // Check if a Service Worker is already active or becomes active
       const trackState = (worker: ServiceWorker | null) => {
         if (!worker) return;
         if (worker.state === "activated") {

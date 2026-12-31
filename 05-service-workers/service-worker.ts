@@ -1,4 +1,4 @@
-// Service Worker: handles install, activate, and fetch lifecycle events.
+// Service Worker lifecycle: install, activate, and fetch
 
 /// <reference lib="webworker" />
 export {};
@@ -7,18 +7,17 @@ declare const self: ServiceWorkerGlobalScope;
 const CACHE_NAME = "sw-demo-cache-v1";
 const STATIC_ASSETS = ["/", "/index.html"];
 
-// 1. Install: open the cache and store initial static assets
+// 1. Install: cache initial static assets
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(STATIC_ASSETS);
     })
   );
-  // Activate the new service worker immediately without waiting
   self.skipWaiting();
 });
 
-// 2. Activate: remove old caches and take control of open pages
+// 2. Activate: clean up old caches and claim clients
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -32,7 +31,7 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// 3. Fetch: serve from cache first, fall back to network and cache new same-origin assets
+// 3. Fetch: cache-first with network fallback
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
@@ -44,7 +43,6 @@ self.addEventListener("fetch", (event) => {
 
       return fetch(event.request)
         .then((networkResponse) => {
-          // Cache valid same-origin responses (such as compiled JS bundles)
           if (
             networkResponse &&
             networkResponse.status === 200 &&
@@ -58,7 +56,7 @@ self.addEventListener("fetch", (event) => {
           return networkResponse;
         })
         .catch(() => {
-          // If offline and navigating to a page, return the cached index.html
+          // Offline navigation fallback
           if (event.request.mode === "navigate") {
             return caches.match("/index.html") as Promise<Response>;
           }

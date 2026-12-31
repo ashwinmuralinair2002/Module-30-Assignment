@@ -6,32 +6,27 @@ interface Student {
   course: string;
 }
 
-// Original student object
 const student: Student = {
   name: "Aarav",
   age: 20,
   course: "Full Stack Development",
 };
 
-// Proxy wraps an object and lets us intercept operations like reading or writing properties.
+// Intercept property reads and writes with Proxy
 const studentProxy = new Proxy(student, {
-  // The 'get' trap runs whenever a property on the proxy is read.
   get(target, prop, receiver) {
     console.log(`[GET] Reading property "${String(prop)}"`);
-    // Reflect.get() safely performs the default property lookup on the target object.
     return Reflect.get(target, prop, receiver);
   },
 
-  // The 'set' trap runs whenever a property on the proxy is updated.
   set(target, prop, value, receiver) {
-    // Example validation: prevent setting a negative or zero age
+    // Reject non-positive age
     if (prop === "age" && (typeof value !== "number" || value <= 0)) {
       console.log(`[SET] Rejected invalid age: ${value}`);
       return false;
     }
 
     console.log(`[SET] Updating property "${String(prop)}" to "${value}"`);
-    // Reflect.set() safely applies the default property assignment and returns a boolean.
     return Reflect.set(target, prop, value, receiver);
   },
 });
